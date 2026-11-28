@@ -1,15 +1,26 @@
-import Link from "next/link";
-import Navbar from "@/components/Navbar";
+import Link from 'next/link';
+import Navbar from '@/components/Navbar';
+import CurrentYear from '@/components/CurrentYear';
 
 export default function Home() {
   return (
     <>
       <Navbar>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#how">How it works</a></li>
-        <li><Link href="/login">Log in</Link></li>
         <li>
-          <Link href="/signup" className="btn btn-primary" style={{ padding: ".6rem 1.2rem" }}>
+          <a href="#features">Features</a>
+        </li>
+        <li>
+          <a href="#how">How it works</a>
+        </li>
+        <li>
+          <Link href="/login">Log in</Link>
+        </li>
+        <li>
+          <Link
+            href="/signup"
+            className="btn btn-primary"
+            style={{ padding: '.6rem 1.2rem' }}
+          >
             Get started
           </Link>
         </li>
@@ -17,10 +28,15 @@ export default function Home() {
 
       <section className="hero">
         <div className="container hero-inner reveal">
-          <h1>Finance, finally explained<br />for your age group.</h1>
+          <h1>
+            Finance, finally explained
+            <br />
+            for your age group.
+          </h1>
           <p>
-            AI-generated courses and quizzes, tailored to Kids, Teens, and Adults — because
-            &quot;learn about money&quot; shouldn&apos;t mean fifty scattered YouTube videos.
+            AI-generated courses and quizzes, tailored to Kids, Teens, and
+            Adults — because &quot;learn about money&quot; shouldn&apos;t mean
+            fifty scattered YouTube videos.
           </p>
           <div className="hero-actions">
             <Link href="/signup" className="btn btn-primary">
@@ -35,7 +51,10 @@ export default function Home() {
 
       <section id="features">
         <div className="container">
-          <div className="reveal" style={{ textAlign: "center", marginBottom: "2rem" }}>
+          <div
+            className="reveal"
+            style={{ textAlign: 'center', marginBottom: '2rem' }}
+          >
             <span className="section-label">Why FinLearn</span>
             <h2 className="section-title">One place, not fifty tabs.</h2>
           </div>
@@ -43,22 +62,24 @@ export default function Home() {
             <div className="glass-card feature-card reveal d1">
               <i className="fa-solid fa-child-reaching"></i>
               <h3>Age-matched content</h3>
-              <p style={{ color: "var(--text-dim)", fontSize: ".9rem" }}>
-                Courses written at the right level — from pocket money to portfolios.
+              <p style={{ color: 'var(--text-dim)', fontSize: '.9rem' }}>
+                Courses written at the right level — from pocket money to
+                portfolios.
               </p>
             </div>
             <div className="glass-card feature-card reveal d2">
               <i className="fa-solid fa-robot"></i>
               <h3>AI-generated lessons</h3>
-              <p style={{ color: "var(--text-dim)", fontSize: ".9rem" }}>
+              <p style={{ color: 'var(--text-dim)', fontSize: '.9rem' }}>
                 Fresh, focused courses generated on demand, not static PDFs.
               </p>
             </div>
             <div className="glass-card feature-card reveal d3">
               <i className="fa-solid fa-list-check"></i>
               <h3>Instant quizzes</h3>
-              <p style={{ color: "var(--text-dim)", fontSize: ".9rem" }}>
-                10 unique MCQs after every course to actually test understanding.
+              <p style={{ color: 'var(--text-dim)', fontSize: '.9rem' }}>
+                10 unique MCQs after every course to actually test
+                understanding.
               </p>
             </div>
           </div>
@@ -67,21 +88,28 @@ export default function Home() {
 
       <section id="how">
         <div className="container">
-          <div className="reveal" style={{ textAlign: "center", marginBottom: "2rem" }}>
+          <div
+            className="reveal"
+            style={{ textAlign: 'center', marginBottom: '2rem' }}
+          >
             <span className="section-label">How it works</span>
-            <h2 className="section-title">Four steps to financially literate.</h2>
+            <h2 className="section-title">
+              Four steps to financially literate.
+            </h2>
           </div>
           <div className="steps">
             {[
-              ["1", "Sign up", "Tell us your age group.", "d1"],
-              ["2", "Pick a course", "Choose a topic & difficulty.", "d2"],
-              ["3", "Learn", "AI-written lesson, your pace.", "d3"],
-              ["4", "Get quizzed", "10 MCQs, instant score.", "d4"],
+              ['1', 'Sign up', 'Tell us your age group.', 'd1'],
+              ['2', 'Pick a course', 'Choose a topic & difficulty.', 'd2'],
+              ['3', 'Learn', 'AI-written lesson, your pace.', 'd3'],
+              ['4', 'Get quizzed', '10 MCQs, instant score.', 'd4'],
             ].map(([n, title, desc, d]) => (
               <div key={n} className={`glass-card step reveal ${d}`}>
                 <div className="num">{n}</div>
                 <h4>{title}</h4>
-                <p style={{ color: "var(--text-faint)", fontSize: ".85rem" }}>{desc}</p>
+                <p style={{ color: 'var(--text-faint)', fontSize: '.85rem' }}>
+                  {desc}
+                </p>
               </div>
             ))}
           </div>
@@ -90,8 +118,11 @@ export default function Home() {
 
       <section>
         <div className="container">
-          <div className="glass-card reveal" style={{ textAlign: "center", padding: "3rem 2rem" }}>
-            <h2 className="section-title" style={{ marginBottom: "1rem" }}>
+          <div
+            className="glass-card reveal"
+            style={{ textAlign: 'center', padding: '3rem 2rem' }}
+          >
+            <h2 className="section-title" style={{ marginBottom: '1rem' }}>
               Ready to actually understand money?
             </h2>
             <Link href="/signup" className="btn btn-primary">
@@ -103,8 +134,8 @@ export default function Home() {
 
       <footer>
         <div className="container">
-          FinLearn — built with <span className="accent">♦</span> for every age · ©{" "}
-          {new Date().getFullYear()}
+          FinLearn — built with <span className="accent">♦</span> for every age
+          · © {<CurrentYear />}
         </div>
       </footer>
     </>
