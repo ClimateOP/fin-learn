@@ -35,8 +35,7 @@ export default function Home() {
           </h1>
           <p>
             AI-generated courses and quizzes, tailored to Kids, Teens, and
-            Adults — because &quot;learn about money&quot; shouldn&apos;t mean
-            fifty scattered YouTube videos.
+            Adults.
           </p>
           <div className="hero-actions">
             <Link href="/signup" className="btn btn-primary">
@@ -55,6 +54,7 @@ export default function Home() {
             className="reveal"
             style={{ textAlign: 'center', marginBottom: '2rem' }}
           >
+            <br></br>
             <span className="section-label">Why FinLearn</span>
             <h2 className="section-title">One place, not fifty tabs.</h2>
           </div>
