@@ -2,11 +2,11 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut,
-} from "firebase/auth";
-import { doc, setDoc, getDoc } from "firebase/firestore";
-import { auth, db } from "./firebase";
+} from 'firebase/auth';
+import { doc, setDoc, getDoc } from 'firebase/firestore';
+import { auth, db } from './firebase';
 
-export type AgeGroup = "kids" | "teens" | "adults";
+export type AgeGroup = 'kids' | 'teens' | 'adults';
 
 export interface CompletedCourse {
   topic: string;
@@ -22,9 +22,13 @@ export interface UserProfile {
   completedCourses: CompletedCourse[];
 }
 
-export async function signUp(email: string, password: string, ageGroup: AgeGroup) {
+export async function signUp(
+  email: string,
+  password: string,
+  ageGroup: AgeGroup,
+) {
   const cred = await createUserWithEmailAndPassword(auth, email, password);
-  await setDoc(doc(db, "users", cred.user.uid), {
+  await setDoc(doc(db, 'users', cred.user.uid), {
     email,
     ageGroup,
     createdAt: Date.now(),
@@ -43,11 +47,26 @@ export function logOut() {
 }
 
 export async function getUserProfile(uid: string): Promise<UserProfile | null> {
-  const snap = await getDoc(doc(db, "users", uid));
+  const snap = await getDoc(doc(db, 'users', uid));
   return snap.exists() ? (snap.data() as UserProfile) : null;
 }
 
+const AUTH_ERRORS: Record<string, string> = {
+  'auth/email-already-in-use':
+    'An account with this email already exists. Try logging in instead.',
+  'auth/invalid-email': "That email address doesn't look right.",
+  'auth/weak-password': 'Your password must be at least 6 characters.',
+  'auth/invalid-credential': 'Incorrect email or password.',
+  'auth/user-not-found': 'Incorrect email or password.',
+  'auth/wrong-password': 'Incorrect email or password.',
+  'auth/too-many-requests': 'Too many attempts. Wait a moment and try again.',
+  'auth/network-request-failed':
+    'Network error. Check your connection and try again.',
+};
+
 export function cleanFirebaseError(err: unknown): string {
-  const msg = err instanceof Error ? err.message : String(err);
-  return msg.replace("Firebase: ", "");
+  const code = (err as { code?: string })?.code;
+  return (
+    (code && AUTH_ERRORS[code]) || 'Something went wrong. Please try again.'
+  );
 }

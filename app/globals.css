@@ -271,8 +271,15 @@
   .form-error {
     color: var(--error);
     font-size: 0.85rem;
-    margin-top: 0.6rem;
-    min-height: 1.2em;
+    margin-bottom: 1rem;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    background: rgba(248, 113, 113, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    text-align: left;
+  }
+  .form-error:empty {
+    display: none;
   }
 
   .auth-card {
