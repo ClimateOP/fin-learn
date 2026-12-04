@@ -3,9 +3,11 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Navbar from '@/components/Navbar';
+import SimulatorRenderer from '@/components/tools/SimulatorRenderer';
 import { useRequireAuth } from '@/hooks/useRequireAuth';
-import { getUserProfile } from '@/lib/auth';
+import { getUserProfile, type AgeGroup } from '@/lib/auth';
 import { generateCourse } from '@/lib/api';
+import { getToolForTopic } from '@/lib/courses';
 import ReactMarkdown from 'react-markdown';
 
 function CourseInner() {
@@ -15,8 +17,10 @@ function CourseInner() {
   const difficulty = params.get('difficulty') || 'Beginner';
 
   const { user } = useRequireAuth();
+  const [ageGroup, setAgeGroup] = useState<AgeGroup>('adults');
   const [text, setText] = useState<string | null>(null);
   const [error, setError] = useState('');
+  const [showLab, setShowLab] = useState(true);
   const started = useRef(false);
 
   useEffect(() => {
@@ -25,11 +29,9 @@ function CourseInner() {
     (async () => {
       try {
         const profile = await getUserProfile(user.uid);
-        const courseText = await generateCourse(
-          topic,
-          profile?.ageGroup || 'adults',
-          difficulty,
-        );
+        const group = profile?.ageGroup || 'adults';
+        setAgeGroup(group);
+        const courseText = await generateCourse(topic, group, difficulty);
         sessionStorage.setItem('currentCourseText', courseText);
         sessionStorage.setItem('currentCourseTopic', topic);
         setText(courseText);
@@ -39,9 +41,16 @@ function CourseInner() {
     })();
   }, [user, topic, difficulty]);
 
+  const matchedTool = getToolForTopic(topic, ageGroup);
+
   return (
     <>
       <Navbar logoHref="/dashboard">
+        <li>
+          <Link href="/tools">
+            <i className="fa-solid fa-flask"></i> Hands-On Lab
+          </Link>
+        </li>
         <li>
           <Link href="/dashboard">
             <i className="fa-solid fa-arrow-left"></i> Dashboard
@@ -74,24 +83,66 @@ function CourseInner() {
           )}
 
           {text !== null && (
-            <>
-              <div className="course-content">
-                <ReactMarkdown>{text}</ReactMarkdown>
-              </div>
-              <div style={{ marginTop: '2rem' }}>
-                <button
-                  className="btn btn-primary"
-                  onClick={() =>
-                    router.push(`/quiz?topic=${encodeURIComponent(topic)}`)
-                  }
-                >
-                  <i className="fa-solid fa-list-check"></i> Take the
-                  10-question quiz
-                </button>
-              </div>
-            </>
+            <div className="course-content">
+              <ReactMarkdown>{text}</ReactMarkdown>
+            </div>
           )}
         </div>
+
+        {text !== null && (
+          <div className="container" style={{ maxWidth: 1020, marginTop: '2.5rem' }}>
+            <div className="sim-course-bridge">
+              <div>
+                <span className="section-label" style={{ marginBottom: '0.25rem' }}>
+                  Reading → Doing
+                </span>
+                <h3 style={{ margin: 0 }}>
+                  Practice &ldquo;{topic}&rdquo; in the Hands-On Lab
+                </h3>
+                <p style={{ color: 'var(--text-dim)', fontSize: '0.9rem', marginTop: '0.25rem' }}>
+                  Test what you just learned with live numbers before taking the quiz.
+                </p>
+              </div>
+              <button
+                type="button"
+                className="btn btn-ghost sim-sm-btn"
+                onClick={() => setShowLab((s) => !s)}
+              >
+                <i className={`fa-solid ${showLab ? 'fa-chevron-up' : 'fa-flask'}`}></i>{' '}
+                {showLab ? 'Hide Simulator' : 'Open Simulator'}
+              </button>
+            </div>
+
+            {showLab && (
+              <div style={{ marginTop: '1rem' }}>
+                <SimulatorRenderer toolId={matchedTool.id} mode="embedded" />
+              </div>
+            )}
+
+            <div
+              className="course-body"
+              style={{
+                marginTop: '2rem',
+                display: 'flex',
+                gap: '1rem',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+              }}
+            >
+              <button
+                className="btn btn-primary"
+                onClick={() =>
+                  router.push(`/quiz?topic=${encodeURIComponent(topic)}`)
+                }
+              >
+                <i className="fa-solid fa-list-check"></i> Take the 10-question quiz
+              </button>
+              <Link href="/dashboard" className="btn btn-ghost">
+                <i className="fa-solid fa-arrow-left"></i> Back to Dashboard
+              </Link>
+            </div>
+          </div>
+        )}
       </section>
     </>
   );

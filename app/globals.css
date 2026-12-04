@@ -699,4 +699,783 @@
   .course-content li {
     margin-bottom: 0.4rem;
   }
+
+  /* Hands-On Simulators & Tools Lab */
+  .sim-page-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .sim-sm-btn {
+    padding: 0.6rem 1.1rem;
+    font-size: 0.88rem;
+  }
+
+  .sim-card-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .sim-inline-lab-link {
+    font-size: 0.76rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--glass-border);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .sim-inline-lab-link:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+
+  .sim-filter-row {
+    display: flex;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  .sim-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 0.9rem;
+    margin-top: 1.1rem;
+  }
+
+  .sim-picker-card {
+    text-align: left;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+  }
+
+  .sim-picker-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--glass-border-strong);
+  }
+
+  .sim-picker-card.active {
+    border-color: var(--accent);
+    background: rgba(14, 165, 233, 0.14);
+    box-shadow: 0 8px 26px rgba(14, 165, 233, 0.2);
+  }
+
+  .sim-picker-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .sim-picker-emoji {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .sim-picker-badges {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .sim-picker-card h4 {
+    font-size: 0.96rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .sim-picker-track {
+    font-size: 0.75rem;
+    color: var(--text-faint);
+  }
+
+  .sim-pill-rec,
+  .sim-pill-done {
+    font-size: 0.68rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .sim-pill-rec {
+    background: rgba(14, 165, 233, 0.18);
+    color: #7dd3fc;
+    border: 1px solid rgba(14, 165, 233, 0.35);
+  }
+
+  .sim-pill-done {
+    background: rgba(34, 197, 94, 0.15);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+  }
+
+  .sim-course-bridge {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1.25rem 1.5rem;
+    border-radius: 16px;
+    background: rgba(14, 165, 233, 0.08);
+    border: 1px solid var(--glass-border-strong);
+  }
+
+  .sim-shell {
+    padding: 1.75rem;
+  }
+
+  .sim-shell-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.4rem;
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .sim-shell-badges {
+    margin-bottom: 0.45rem;
+  }
+
+  .sim-shell-title {
+    font-size: 1.35rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .sim-shell-desc {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    max-width: 650px;
+  }
+
+  .sim-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .sim-panel {
+    padding: 1.35rem;
+    border-radius: 16px;
+    background: rgba(3, 6, 13, 0.38);
+    border: 1px solid var(--glass-border);
+  }
+
+  .sim-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  .sim-reset-btn {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-dim);
+    font-size: 0.78rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .sim-reset-btn:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  .sim-field {
+    margin-bottom: 1rem;
+  }
+
+  .sim-field-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .sim-field-head label {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+
+  .sim-field-val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--accent);
+  }
+
+  .sim-slider {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+    height: 6px;
+  }
+
+  .sim-hint {
+    font-size: 0.78rem;
+    color: var(--text-faint);
+    margin-top: 0.25rem;
+  }
+
+  .sim-sub-label {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin: 0.5rem 0 0.45rem;
+  }
+
+  .sim-input-wrap {
+    display: flex;
+    align-items: center;
+    background: rgba(3, 6, 13, 0.5);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .sim-input-wrap:focus-within {
+    border-color: var(--accent);
+  }
+
+  .sim-input-wrap input {
+    border: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+  }
+
+  .sim-affix {
+    padding: 0 0.75rem;
+    color: var(--text-faint);
+    font-size: 0.88rem;
+  }
+
+  .sim-chips {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.9rem;
+  }
+
+  .sim-chip {
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(13, 40, 70, 0.45);
+    border: 1px solid var(--glass-border);
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+  }
+
+  .sim-chip:hover {
+    border-color: var(--glass-border-strong);
+    color: var(--text);
+  }
+
+  .sim-chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .sim-divider {
+    height: 1px;
+    background: var(--glass-border);
+    margin: 1rem 0;
+  }
+
+  .sim-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .sim-three-col {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .sim-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .sim-stat {
+    padding: 0.9rem;
+  }
+
+  .sim-stat .num {
+    font-size: 1.25rem;
+    margin: 0.2rem 0;
+  }
+
+  .sim-stat-accent {
+    border-color: rgba(14, 165, 233, 0.45);
+    background: rgba(14, 165, 233, 0.08);
+  }
+
+  .sim-stat-success {
+    border-color: rgba(34, 197, 94, 0.45);
+    background: rgba(34, 197, 94, 0.08);
+  }
+
+  .sim-stat-warn {
+    border-color: rgba(248, 113, 113, 0.45);
+    background: rgba(248, 113, 113, 0.08);
+  }
+
+  .sim-stat-sub {
+    font-size: 0.75rem;
+    color: var(--text-faint);
+  }
+
+  .sim-insight {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    padding: 0.95rem 1.1rem;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: rgba(14, 165, 233, 0.08);
+  }
+
+  .sim-insight i {
+    margin-top: 0.2rem;
+    color: var(--accent);
+    font-size: 1.05rem;
+  }
+
+  .sim-insight strong {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .sim-insight p {
+    font-size: 0.84rem;
+    color: var(--text-dim);
+    margin: 0;
+  }
+
+  .sim-insight-success {
+    background: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.35);
+  }
+
+  .sim-insight-success i {
+    color: var(--success);
+  }
+
+  .sim-insight-warn {
+    background: rgba(248, 113, 113, 0.1);
+    border-color: rgba(248, 113, 113, 0.35);
+  }
+
+  .sim-insight-warn i {
+    color: var(--error);
+  }
+
+  /* 3 Jars Visuals */
+  .sim-jars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+  }
+
+  .sim-jar-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0.85rem 0.6rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--glass-border);
+  }
+
+  .sim-jar-visual {
+    position: relative;
+    width: 68px;
+    height: 84px;
+    border-radius: 12px 12px 18px 18px;
+    border: 2px solid var(--glass-border-strong);
+    background: rgba(3, 6, 13, 0.6);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.55rem;
+  }
+
+  .sim-jar-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    opacity: 0.35;
+    transition: height 0.3s ease;
+  }
+
+  .sim-jar-emoji {
+    position: relative;
+    z-index: 1;
+    font-size: 1.5rem;
+  }
+
+  .sim-jar-amt {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--accent);
+    margin-top: 0.2rem;
+  }
+
+  .sim-jar-pct {
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    margin-top: 0.15rem;
+  }
+
+  /* Needs vs Wants */
+  .sim-sort-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .sim-sort-item {
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--glass-border);
+  }
+
+  .sim-sort-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .sim-cart-check {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
+  .sim-cart-check input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+  }
+
+  .sim-price-pill {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+
+  .sim-sort-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .sim-mini-btn {
+    padding: 0.25rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background: rgba(3, 6, 13, 0.45);
+    color: var(--text-dim);
+    font-size: 0.78rem;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .sim-mini-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .sim-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-left: 0.25rem;
+  }
+
+  .sim-badge.good {
+    color: var(--success);
+  }
+
+  .sim-badge.bad {
+    color: var(--error);
+  }
+
+  .sim-cart-summary {
+    margin-top: 1.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .sim-cart-summary h5,
+  .sim-order-box h5 {
+    font-size: 0.88rem;
+    margin-bottom: 0.55rem;
+    color: var(--text-dim);
+  }
+
+  .sim-cart-summary ul,
+  .sim-order-box ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .sim-cart-summary li,
+  .sim-order-box li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    color: var(--text-dim);
+  }
+
+  .sim-tag-inline {
+    font-style: normal;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    padding: 0.1rem 0.4rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    margin-left: 0.3rem;
+  }
+
+  /* Budget Builder & Chart */
+  .sim-cat-group {
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--glass-border);
+  }
+
+  .sim-cat-header {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.88rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .sim-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 0.35rem;
+  }
+
+  .sim-stacked-bar-wrap {
+    margin: 1.25rem 0 0.9rem;
+  }
+
+  .sim-stacked-bar {
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .sim-stacked-bar > div {
+    height: 100%;
+    transition: width 0.3s ease;
+  }
+
+  .sim-ratio-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .sim-ratio-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.86rem;
+  }
+
+  .sim-chart-wrap {
+    margin-top: 1.2rem;
+    padding: 0.85rem;
+    border-radius: 12px;
+    background: rgba(3, 6, 13, 0.45);
+    border: 1px solid var(--glass-border);
+  }
+
+  .sim-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .sim-chart-readout {
+    margin-left: auto;
+    color: var(--text);
+  }
+
+  .sim-chart-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  /* Emergency Fund Markers */
+  .sim-runway-markers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .sim-marker {
+    text-align: center;
+    padding: 0.55rem 0.35rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    font-size: 0.8rem;
+  }
+
+  .sim-marker span {
+    display: block;
+    font-weight: 700;
+  }
+
+  .sim-marker small {
+    color: var(--text-faint);
+    font-size: 0.72rem;
+  }
+
+  .sim-marker.reached {
+    border-color: rgba(34, 197, 94, 0.45);
+    background: rgba(34, 197, 94, 0.12);
+    color: #86efac;
+  }
+
+  /* Debt Payoff Cards */
+  .sim-debt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .sim-debt-card {
+    padding: 0.85rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--glass-border);
+  }
+
+  .sim-debt-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .sim-debt-name {
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed var(--glass-border);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.94rem;
+    padding: 0.15rem 0;
+    width: 100%;
+  }
+
+  .sim-debt-name:focus {
+    outline: none;
+    border-bottom-color: var(--accent);
+  }
+
+  .sim-remove-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-faint);
+    cursor: pointer;
+    padding: 0.25rem;
+  }
+
+  .sim-remove-btn:hover {
+    color: var(--error);
+  }
+
+  .sim-order-box {
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--glass-border);
+  }
+
+  @media (max-width: 900px) {
+    .sim-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .sim-shell {
+      padding: 1.1rem;
+    }
+    .sim-two-col,
+    .sim-three-col,
+    .sim-jars {
+      grid-template-columns: 1fr;
+    }
+    .sim-runway-markers {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
 }

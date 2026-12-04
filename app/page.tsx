@@ -68,10 +68,11 @@ export default function Home() {
               </p>
             </div>
             <div className="glass-card feature-card reveal d2">
-              <i className="fa-solid fa-robot"></i>
-              <h3>AI-generated lessons</h3>
+              <i className="fa-solid fa-sliders"></i>
+              <h3>AI lessons + live simulators</h3>
               <p style={{ color: 'var(--text-dim)', fontSize: '.9rem' }}>
-                Fresh, focused courses generated on demand, not static PDFs.
+                Read fresh AI lessons, then immediately practice with hands-on
+                budget, investing, and debt simulators.
               </p>
             </div>
             <div className="glass-card feature-card reveal d3">
@@ -101,7 +102,7 @@ export default function Home() {
             {[
               ['1', 'Sign up', 'Tell us your age group.', 'd1'],
               ['2', 'Pick a course', 'Choose a topic & difficulty.', 'd2'],
-              ['3', 'Learn', 'AI-written lesson, your pace.', 'd3'],
+              ['3', 'Learn & practice', 'AI lesson + hands-on simulator.', 'd3'],
               ['4', 'Get quizzed', '10 MCQs, instant score.', 'd4'],
             ].map(([n, title, desc, d]) => (
               <div key={n} className={`glass-card step reveal ${d}`}>

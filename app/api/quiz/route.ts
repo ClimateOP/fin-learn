@@ -6,8 +6,8 @@ export async function POST(req: Request) {
     const { courseText, topic } = await req.json();
     if (!topic) return NextResponse.json({ error: "Missing topic" }, { status: 400 });
 
-    const prompt = `Based on this finance course text, write exactly 10 multiple-choice
-questions testing understanding of "${topic}". Each question has 4 options and exactly
+    const prompt = `Based on this finance course text for an Indian audience, write exactly 10 multiple-choice
+questions testing understanding of "${topic}". Use Indian Rupees (₹) for any money amounts. Each question has 4 options and exactly
 one correct answer. Return ONLY a JSON object in this exact shape:
 {"questions":[{"question":"...","options":["A","B","C","D"],"correctIndex":0}]}
 
