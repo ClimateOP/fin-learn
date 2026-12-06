@@ -102,7 +102,12 @@ export default function Home() {
             {[
               ['1', 'Sign up', 'Tell us your age group.', 'd1'],
               ['2', 'Pick a course', 'Choose a topic & difficulty.', 'd2'],
-              ['3', 'Learn & practice', 'AI lesson + hands-on simulator.', 'd3'],
+              [
+                '3',
+                'Learn & practice',
+                'AI lesson + hands-on simulator.',
+                'd3',
+              ],
               ['4', 'Get quizzed', '10 MCQs, instant score.', 'd4'],
             ].map(([n, title, desc, d]) => (
               <div key={n} className={`glass-card step reveal ${d}`}>
@@ -135,8 +140,7 @@ export default function Home() {
 
       <footer>
         <div className="container">
-          FinLearn — built with <span className="accent">♦</span> for every age
-          · © {<CurrentYear />}
+          FinLearn — built for every age · © {<CurrentYear />}
         </div>
       </footer>
     </>
